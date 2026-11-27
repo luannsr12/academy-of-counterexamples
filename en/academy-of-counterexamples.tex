@@ -1,0 +1,856 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+% !TeX spellcheck = en_US
+%
+% ======================================================================
+%  THE ACADEMY OF COUNTEREXAMPLES
+%  or, On the Impossibility of Approving a Pull Request
+% ----------------------------------------------------------------------
+%  Compile with pdfLaTeX (two passes) or:  latexmk -pdf <file>.tex
+%  Checked on TeX Live 2023 (pdfTeX 1.40.25): 0 errors, 0 warnings, 0 bad boxes.
+%  On Overleaf, the default compiler (pdfLaTeX) is the right one.
+% ======================================================================
+
+\documentclass[11pt,a5paper,oneside]{article}
+
+% ----------------------------------------------------------------------
+%  QUICK SETTINGS
+% ----------------------------------------------------------------------
+\newcommand{\BookTitle}{The Academy of Counterexamples}% full title (running head and PDF metadata)
+\newcommand{\BookTitleLineOne}{The Academy of}% the two title lines on the cover
+\newcommand{\BookTitleLineTwo}{Counterexamples}
+\newcommand{\BookSubtitle}{or, On the Impossibility of Approving a Pull Request}
+\newcommand{\BookLabel}{An apocryphal philosophical dialogue}
+\newcommand{\BookAuthor}{}% apocryphal by definition; fill in to sign the cover
+\newif\ifcreampaper
+\creampapertrue% change to \creampaperfalse for a white background (printing)
+
+% ----------------------------------------------------------------------
+%  ENGINE: this file uses 8-bit fonts and requires pdfLaTeX
+% ----------------------------------------------------------------------
+\usepackage{iftex}
+\RequirePDFTeX
+
+% ----------------------------------------------------------------------
+%  TYPE: Palatino (text and math) and Latin Modern Mono (code)
+% ----------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sc,osf]{mathpazo}
+\linespread{1.05}
+\renewcommand{\ttdefault}{lmtt}
+\input{glyphtounicode}% copyable, searchable text, small caps included
+\pdfgentounicode=1
+
+% ----------------------------------------------------------------------
+%  LANGUAGE AND HYPHENATION
+% ----------------------------------------------------------------------
+\usepackage[english]{babel}
+\babelhyphenation[english]{%
+  SymPy Hippasus Protagoras Parmenides Heraclitus Democritus Pythagoras Diogenes Aristotle
+  Epicurus Socrates Alexander Langevin Fisher ataraxia Gordium geom-e-try pipe-line
+  pipe-lines note-book}
+\frenchspacing
+
+% ----------------------------------------------------------------------
+%  MICROTYPOGRAPHY
+% ----------------------------------------------------------------------
+\usepackage[tracking=true]{microtype}
+\SetTracking{encoding=*, shape=sc}{40}
+
+% ----------------------------------------------------------------------
+%  PAGE, PACKAGES AND COLOURS
+% ----------------------------------------------------------------------
+\usepackage[a5paper, left=21mm, right=21mm, top=22mm, bottom=25mm,
+            headheight=14pt, headsep=7mm, footskip=12mm]{geometry}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage[hidelinks, linktoc=section]{hyperref}
+
+\definecolor{paper}{HTML}{FAF6EC}
+\definecolor{ink}{HTML}{2B2723}
+\definecolor{rubric}{HTML}{8C3B2E}
+\definecolor{gold}{HTML}{B08A4F}
+\definecolor{soft}{HTML}{5A534B}
+\colorlet{card}{ink!7!paper}
+
+\hypersetup{
+  pdftitle    = {\BookTitle},
+  pdfauthor   = {\BookAuthor},
+  pdfsubject  = {\BookLabel},
+  pdfkeywords = {satire, philosophy, apocryphal dialogue, counterexamples, pull request},
+  pdflang     = {en-US},
+}
+
+% ----------------------------------------------------------------------
+%  PARAGRAPHS
+% ----------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\emergencystretch=1.5em
+\hyphenpenalty=400% fewer hyphens, at the cost of slightly looser lines
+\tolerance=1200
+\AtBeginDocument{\ifcreampaper\pagecolor{paper}\fi\color{ink}}
+
+% ----------------------------------------------------------------------
+%  RUNNING HEAD AND FOOT
+% ----------------------------------------------------------------------
+\newcommand{\twodigits}[1]{\ifnum#1<10 0\fi\number#1}
+\newcommand{\running}[1]{{\footnotesize\color{soft}\textsc{\MakeLowercase{#1}}}}
+\newcommand{\folio}{{\footnotesize\color{soft}\twodigits{\value{page}}}}
+\newcommand{\middot}{{\upshape\textperiodcentered}}
+\newcommand{\footline}{\running{Athens~\middot{} Repository of the Academy}}
+\newcommand{\capsline}[2][90]{{\fontfamily{pplx}\selectfont\textls[#1]{\MakeUppercase{#2}}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\running{\BookTitle}}
+\fancyhead[R]{\running{\rightmark}}
+\fancyfoot[L]{\footline}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\let\plainheadrule\headrule
+\let\plainfootrule\footrule
+\renewcommand{\headrule}{{\color{gold}\plainheadrule}}
+\renewcommand{\footrule}{{\color{gold}\plainfootrule}}
+\fancypagestyle{opening}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\footline}%
+  \fancyfoot[R]{\folio}}
+
+% ----------------------------------------------------------------------
+%  ORNAMENTS: Greek meander, divider and the cover emblem
+% ----------------------------------------------------------------------
+\newcommand{\meander}[2][0.82mm]{% [unit]{repetitions}
+  \begin{tikzpicture}[x=#1, y=#1, line width=0.45pt, line join=miter]
+    \foreach \i in {1,...,#2}{%
+      \draw[gold, shift={({(\i-1)*5.6},0)}]
+        (0,0) -- (4,0) -- (4,3) -- (1,3) -- (1,1.4) -- (2.6,1.4);}%
+  \end{tikzpicture}}
+
+\newcommand{\divider}{%
+  \begin{tikzpicture}
+    \draw[gold, line width=0.4pt] (-12mm,0) -- (-2.2mm,0) (2.2mm,0) -- (12mm,0);
+    \fill[rubric] (0,0.9mm) -- (0.9mm,0) -- (0,-0.9mm) -- (-0.9mm,0) -- cycle;
+  \end{tikzpicture}}
+
+\newcommand{\emblem}[1][1]{% [scale]
+  \begin{tikzpicture}[scale=#1]
+    \draw[gold, line width=0.5pt] (0,0) circle [radius=7.4mm];
+    \draw[rubric, line width=#1*1.15pt, line cap=round]
+      (-2.7mm,1.05mm) -- (2.7mm,1.05mm)
+      (-2.7mm,-1.05mm) -- (2.7mm,-1.05mm)
+      (-1.3mm,-3.2mm) -- (1.3mm,3.2mm);
+  \end{tikzpicture}}
+
+\newcommand{\tailpiece}{\par\nopagebreak\vspace{5mm}{\centering\meander{3}\par}}
+
+% ----------------------------------------------------------------------
+%  STRUCTURE: openers, cantos and table of contents
+% ----------------------------------------------------------------------
+\newcommand{\opener}[2]{% {kicker}{title}
+  \vspace*{5mm}%
+  \begin{center}
+    \if\relax\detokenize{#1}\relax
+      \meander{3}\par
+    \else
+      {\footnotesize\color{rubric}\capsline{#1}\par}%
+    \fi
+    \vspace{3mm}%
+    {\fontsize{18}{22}\selectfont #2\par}%
+    \vspace{3mm}%
+    \divider
+  \end{center}
+  \vspace{1mm}}
+
+\newcounter{canto}
+\newcommand{\canto}[2][]{% [title with manual line break]{title}
+  \clearpage
+  \refstepcounter{canto}%
+  \thispagestyle{opening}%
+  \markright{Canto \Roman{canto}}%
+  \addcontentsline{toc}{canto}{%
+    \texorpdfstring{\protect\tocnumber{Canto~\Roman{canto}}}{Canto \Roman{canto} \textemdash\ }#2}%
+  \if\relax\detokenize{#1}\relax
+    \opener{Canto \Roman{canto}}{#2}%
+  \else
+    \opener{Canto \Roman{canto}}{#1}%
+  \fi}
+
+\newcommand{\matter}[2][]{% [kicker]{title}
+  \clearpage
+  \phantomsection
+  \thispagestyle{opening}%
+  \markright{#2}%
+  \addcontentsline{toc}{matter}{#2}%
+  \opener{#1}{#2}}
+
+\makeatletter
+\newcommand*{\toclevel@canto}{1}
+\newcommand*{\toclevel@matter}{1}
+\newcommand*{\tocnumber}[1]{\makebox[6.4em][l]{\textcolor{rubric}{\textsc{#1}}}}
+\newcommand*{\tocline}[2]{%
+  \par\addvspace{2.6mm}%
+  \noindent\small #1\nobreak
+  {\color{gold}\leaders\hbox to 0.75em{\hss.\hss}\hfill}\nobreak
+  \makebox[1.7em][r]{\color{soft}\twodigits{#2}}\par}
+\newcommand*{\l@canto}[2]{\tocline{#1}{#2}}
+\newcommand*{\l@matter}[2]{\tocline{\textit{#1}}{#2}}
+\newcommand{\contentspage}[1]{%
+  \clearpage
+  \thispagestyle{opening}%
+  \markright{#1}%
+  \pdfbookmark[1]{#1}{contents}%
+  \opener{}{#1}%
+  \@starttoc{toc}}
+\makeatother
+
+% ----------------------------------------------------------------------
+%  DIALOGUE: speeches, narration, resolutions, inscription and terminal
+% ----------------------------------------------------------------------
+\newlength{\speechskip}
+\setlength{\speechskip}{4.6pt}
+\newcommand{\code}[1]{{\ttfamily\upshape #1}}
+\newcommand{\speaker}[1]{\textcolor{rubric}{\textsc{#1}}}
+
+\newcommand{\speech}[2]{% {speaker}{text}
+  \par\addvspace{\speechskip}%
+  \noindent\hangindent=1.2em\hangafter=1\relax
+  \speaker{#1}~--- \ignorespaces #2\par}
+
+\newcommand{\resolution}[2]{% {numeral}{text}
+  \speech{Resolution~#1}{#2}}
+
+\newcommand{\narration}[1]{%
+  \par\addvspace{0.72\baselineskip}%
+  \noindent\textcolor{soft}{\itshape\ignorespaces #1}\par
+  \addvspace{0.72\baselineskip}}
+
+\newcommand{\terminal}[2]{% {input line}{output line}
+  \par\nopagebreak\vspace{-0.3\baselineskip}%
+  \begin{center}
+    \setlength{\fboxsep}{6pt}%
+    \colorbox{card}{\small\ttfamily
+      \begin{tabular}{@{}l@{}}#1\\#2\end{tabular}}%
+  \end{center}
+  \nopagebreak\vspace{-0.3\baselineskip}}
+
+\newcommand{\insline}[1]{\capsline[80]{#1}}
+\newcommand{\inscription}[1]{% \insline{...}\\ \insline{...}
+  \par\addvspace{0.6\baselineskip}%
+  \begin{center}
+    \meander{5}\par\vspace{3.5mm}%
+    #1\par
+    \vspace{2.5mm}%
+    \meander{5}%
+  \end{center}
+  \addvspace{0.6\baselineskip}}
+
+\newcommand{\role}[2]{% {name}{description}
+  \par\addvspace{2.2mm}{\centering\speaker{#1}, \textit{#2}\par}}
+
+\newcommand{\castnote}[1]{%
+  \par\vspace{8mm}{\centering\divider\par\vspace{3mm}\textcolor{soft}{\itshape #1}\par}}
+
+\newcommand{\pause}{\par\addvspace{0.72\baselineskip}}
+
+\newcommand{\notepar}[1]{\par\addvspace{0.62\baselineskip}\noindent #1\par}
+
+\newcommand{\colophon}[1]{%
+  \clearpage
+  \thispagestyle{opening}%
+  \vspace*{\stretch{2}}%
+  {\centering\emblem[0.72]\par\vspace{7mm}%
+   \begin{minipage}{\linewidth}\centering\small\itshape\color{soft}#1\end{minipage}\par}%
+  \vspace*{\stretch{3}}}
+
+% ----------------------------------------------------------------------
+%  COVER
+% ----------------------------------------------------------------------
+\newsavebox{\coverband}
+\newsavebox{\coveremblem}
+\newcommand{\coverpage}[4]{% {epigraph}{its source}{imprint}{imprint, second line}
+  \sbox{\coverband}{\meander[1.12mm]{16}}%
+  \sbox{\coveremblem}{\emblem}%
+  \thispagestyle{empty}%
+  \pdfbookmark[1]{Cover}{cover}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[gold, line width=0.5pt]
+      ([shift={(8mm,-8mm)}]current page.north west) rectangle
+      ([shift={(-8mm,8mm)}]current page.south east);
+    \draw[gold, line width=0.3pt]
+      ([shift={(9.5mm,-9.5mm)}]current page.north west) rectangle
+      ([shift={(-9.5mm,9.5mm)}]current page.south east);
+    \node at ([yshift=-21mm]current page.north) {\usebox{\coverband}};
+    \node at ([yshift=21mm]current page.south) {\usebox{\coverband}};
+    \node[text=rubric] at ([yshift=-33mm]current page.north)
+      {\footnotesize\capsline{\BookLabel}};
+    \node[text=ink, align=center, font=\fontsize{33}{40}\selectfont]
+      at ([yshift=-61mm]current page.north)
+      {\BookTitleLineOne\\ \BookTitleLineTwo};
+    \node[text=soft, align=center, text width=112mm] at ([yshift=-88mm]current page.north)
+      {\large\itshape\BookSubtitle};
+    \if\relax\detokenize\expandafter{\BookAuthor}\relax\else
+      \node[text=ink] at ([yshift=-99mm]current page.north)
+        {\textsc{\MakeLowercase{\BookAuthor}}};
+    \fi
+    \node at ([yshift=-121mm]current page.north) {\usebox{\coveremblem}};
+    \node[text=ink, align=center, text width=100mm] at ([yshift=-150mm]current page.north)
+      {\hyphenpenalty=10000 \exhyphenpenalty=10000 \itshape ``#1''\par};
+    \node[text=soft] at ([yshift=-163mm]current page.north)
+      {\scriptsize\capsline{#2}};
+    \node[text=soft] at ([yshift=33mm]current page.south)
+      {\footnotesize\capsline{#3}};
+    \node[text=soft] at ([yshift=28mm]current page.south)
+      {\footnotesize\itshape #4};
+  \end{tikzpicture}%
+  \null\clearpage}
+
+% ======================================================================
+%  DOCUMENT
+% ======================================================================
+\begin{document}
+
+% ---------- Cover ----------
+
+\coverpage
+  {Let no one enter here without a Python environment with exact arithmetic and a \code{.tex} file that compiles without warnings.}
+  {Inscription over the entrance to the Academy}
+  {Athens~\middot{} Python~3~\middot{} Satirical edition}
+  {revised and not yet approved}
+
+% ---------- Contents (generated from the \canto commands) ----------
+
+\contentspage{Contents}
+
+% ---------- Persons of the dialogue ----------
+
+\matter[Dramatis personae]{Persons of the Dialogue}
+
+\role{Socrates}{reviewer. Has questions.}
+\role{Plato}{author. Has an idea.}
+\role{Aristotle}{maintainer. Has a notebook.}
+\role{Diogenes}{resident of a barrel. Has a counterexample.}
+\role{Pythagoras}{for whom all is number.}
+\role{Democritus}{for whom all is bits and void.}
+\role{Protagoras}{for whom it all depends.}
+\role{Heraclitus}{for whom everything changes.}
+\role{Parmenides}{for whom nothing changes.}
+\role{Zeno}{for whom nothing ever finishes.}
+\role{Epicurus}{for whom it is already dinnertime.}
+\role{Alexander the Great}{sponsor. Has credits.}
+
+\castnote{Scene: the Academy, in Athens. Date: unpinned.}
+
+% ======================================================================
+%  CANTO I — The Allegory of the Assert
+% ======================================================================
+\canto{The Allegory of the Assert}
+
+\narration{Philosophers from incompatible eras gathered at the Academy. No one consulted
+  the calendar: Zeno was still working out how long remained until the meeting began.
+  Aristotle opened his notebook.}
+
+\speech{Aristotle}{Gentlemen, behold the first computational demonstration of truth. The
+  residual is $10^{-16}$. All tests passed.}
+
+\speech{Socrates}{You say the test passed because the residual was $10^{-16}$. But tell
+  me, noble programmer: what is a zero to a machine of finite precision? Do you perhaps
+  mistake the absence of an error in your \code{assert} for the presence of truth in the
+  system? And what if there is a hidden degree of freedom laughing at your code
+  coverage?}
+
+\speech{Aristotle}{We have 100\% coverage.}
+
+\speech{Diogenes}{And I have 100\% coverage of my barrel, where I live inside an SSH
+  terminal. That does not prove the nonexistence of Athens.}
+
+\speech{Plato}{Perhaps there is a perfect zero, of which computational zeros are but
+  shadows cast on the wall of the cave.}
+
+\speech{Democritus}{Zero is a sequence of bits.}
+
+\speech{Plato}{But your zero and mine may have different representations. There is even
+  a negative zero~--- equal to the positive one, the standard assures us, except when it
+  isn't.}
+
+\speech{Democritus}{Then there are two zeros.}
+
+\speech{Socrates}{And how many zeros does it take to have none?}
+
+\speech{Aristotle}{For the love of the gods, import SymPy.}
+
+\speech{Diogenes}{Before importing anything, I have a question. What property does your
+  test actually verify?}
+
+\speech{Aristotle}{It verifies that the result is close to the expected value.}
+
+\speech{Socrates}{And who verified that the expected value is close to the truth?}
+
+\narration{Aristotle opened an issue. Socrates requested more information. The first
+  meeting adjourned without anyone managing to declare the value of zero.}
+
+\tailpiece
+
+% ======================================================================
+%  CANTO II — The Number the World Cannot Hold
+% ======================================================================
+\canto{The Number the World Cannot Hold}
+
+\narration{Pythagoras, who until then had kept the dignity of a man who had discovered
+  the harmony of the universe, presented his library of rational arithmetic.}
+
+\speech{Pythagoras}{All is number. Behold the perfect representation: \code{Fraction}.
+  No approximation, no error.}
+
+\speech{Diogenes}{Compute the diagonal of this square of side one.}
+
+\speech{Pythagoras}{The square root of two.}
+
+\speech{Diogenes}{Now store that in your class.}
+
+\narration{Pythagoras typed. The terminal answered without blinking:}
+
+\terminal{>{}>{}> Fraction(2 ** 0.5)}
+         {Fraction(6369051672525773, 4503599627370496)}
+
+\narration{Almost the square root of two. The silence that followed was deemed the first
+  existential crisis ever logged in a terminal.}
+
+\speech{Pythagoras}{But I can increase the denominator!}
+
+\speech{Socrates}{You can. And at which denominator does the square root of two become
+  rational?}
+
+\speech{Pythagoras}{Hippasus asked me that very question. We closed the issue at sea.}
+
+\speech{Protagoras}{Depends on the epsilon. Man is the measure of all things. Every
+  developer should choose his own tolerance.}
+
+\speech{Pythagoras}{But the square of the approximation will not be exactly two. There
+  is a residual of $10^{-16}$ left over.}
+
+\speech{Protagoras}{Works on my machine.}
+
+\narration{Aristotle, whose tests would have passed as well, quietly closed his
+  notebook.}
+
+\speech{Plato}{The square root of two exists perfectly in the world of forms. The
+  problem is your container.}
+
+\speech{Aristotle}{We can represent it symbolically, as \code{sqrt(2)}. We do not need
+  it to be a fraction.}
+
+\speech{Democritus}{And that expression is stored in bits, too. Therefore, I was right.}
+
+\speech{Socrates}{Did you store the root, or instructions for operating with it?}
+
+\speech{Diogenes}{And when they ask for a decimal with infinitely many places, will you
+  hand over the entire computer?}
+
+\speech{Pythagoras}{So the number exists, the representation exists, but the exact
+  realization in this class does not.}
+
+\speech{Aristotle}{At last, a useful distinction. Write it up as a theorem.}
+
+\speech{Protagoras}{I would rather fix it by changing the tolerance.}
+
+\speech{Diogenes}{I wiped your machine. Now it works nowhere: a reproducible result, at
+  last.}
+
+\tailpiece
+
+% ======================================================================
+%  CANTO III — Being, Becoming, and CI/CD
+% ======================================================================
+\canto{Being, Becoming, and CI/CD}
+
+\narration{Zeno was given the task of publishing the library. The continuous-integration
+  dashboard had been showing 87.5\% since the previous morning.}
+
+\speech{Zeno}{To reach the end, the pipeline must first cover half of what remains. Then
+  half of what still remains. And so on.}
+
+\speech{Aristotle}{The sum converges to one. A geometric series has a limit.}
+
+\speech{Zeno}{The CI service bills by the step, not by the limit.}
+
+\speech{Heraclitus}{There is no problem. No one runs the same script twice, for neither
+  the memory pointers nor the state of the kernel are the same.}
+
+\speech{Parmenides}{Change is an illusion. My repository contains only \code{Initial
+  commit}.}
+
+\speech{Heraclitus}{Show me the hash.}
+
+\speech{Parmenides}{Immutable.}
+
+\speech{Heraclitus}{And the dependencies?}
+
+\speech{Parmenides}{\dots{}}
+
+\speech{Socrates}{If two runs have different internal states but produce exactly the
+  same observation, in what sense are they distinct for us?}
+
+\speech{Democritus}{In their internal bits, obviously.}
+
+\speech{Protagoras}{I do not care about bits that never show up in the interface.}
+
+\speech{Diogenes}{Until one of them stores your password in plain~text.}
+
+\speech{Heraclitus}{So not every change is observable. I will close the issue as
+  \code{wontfix}.}
+
+\speech{Plato}{Perhaps the equality of the results is the ideal form common to both
+  runs.}
+
+\speech{Aristotle}{It is called equivalence relative to the test protocol. We need not
+  open another department of metaphysics.}
+
+\speech{Parmenides}{I agree with the equivalence. I dispute the existence of two runs.}
+
+\speech{Epicurus}{It is six in the evening. True pleasure~--- ataraxia~--- consists in
+  not maintaining pipelines that need supervision on Sundays.}
+
+\narration{Zeno refreshed the page: 93.75\%. Epicurus went home. The pipeline kept
+  converging; the invoice, diverging.}
+
+\tailpiece
+
+% ======================================================================
+%  CANTO IV — The Cave of the Degrees of Freedom
+% ======================================================================
+\canto{The Cave of the Degrees of Freedom}
+
+\narration{Aristotle set before the others a black box with two internal states, $x$ and
+  $y$. The instrument returned only $x$. He announced that he had reconstructed the
+  system.}
+
+\speech{Socrates}{Did you reconstruct $x$, or the box?}
+
+\speech{Aristotle}{I know the instrument's every response perfectly.}
+
+\speech{Diogenes}{Then look at this. One box contains $(1,\;0)$; the other, $(1,\;999)$.
+  Your instrument answers ``one'' for both.}
+
+\speech{Plato}{As in the cave: identical shadows, distinct objects.}
+
+\speech{Protagoras}{To me, they are the same box.}
+
+\speech{Democritus}{To me, they are different boxes. The second has other bits.}
+
+\speech{Socrates}{And if the question is the value of $x$?}
+
+\speech{Protagoras}{One.}
+
+\speech{Socrates}{And if the question is the value of $y$?}
+
+\speech{Protagoras}{I do not know.}
+
+\narration{Socrates noted down the first correct answer of the meeting.}
+
+\speech{Aristotle}{The experiment, then, is sufficient for one property and insufficient
+  for the other. One need not know the whole box to answer the first question.}
+
+\speech{Pythagoras}{I can add a second reading: $x+y$. Then we recover $y$ by exact
+  subtraction. Subtraction I can still do.}
+
+\speech{Zeno}{But how many probes are needed?}
+
+\speech{Diogenes}{Two readings in this protocol; if all we want is $y$ and we can
+  measure it directly, one will do. Do not invent infinitely many steps to justify your
+  pipeline.}
+
+\speech{Heraclitus}{And if $y$ changes between readings?}
+
+\speech{Aristotle}{Then the preparation must guarantee that the readings are comparable,
+  or else we must incorporate the dynamics.}
+
+\speech{Plato}{The cave is getting rather complicated.}
+
+\speech{Socrates}{It was not the cave that got complicated. It was our question.}
+
+\narration{Diogenes opened a one-line pull request against the \code{README}: ``Complete
+  coverage of what we chose to observe is not complete coverage of what exists.'' In
+  review, Socrates asked for a definition of ``exists.''}
+
+\tailpiece
+
+% ======================================================================
+%  CANTO V — The Equilibrium of What No One Sees
+% ======================================================================
+\canto[The Equilibrium of\\ What No One Sees]
+      {The Equilibrium of What No One Sees}
+
+\narration{To restore his prestige, Aristotle brought in two Langevin systems. He
+  guaranteed that both were in equilibrium, since they exhibited the same response and
+  the same observed fluctuations.}
+
+\speech{Diogenes}{The same response at all times?}
+
+\speech{Aristotle}{Yes.}
+
+\speech{Diogenes}{The same covariance?}
+
+\speech{Aristotle}{Yes.}
+
+\speech{Diogenes}{Then, under the right conditions, I can keep exactly those
+  observations and build a system that dissipates arbitrarily more energy.}
+
+\narration{Epicurus, who had come back only to fetch his charger, stopped at the door.}
+
+\speech{Epicurus}{Arbitrarily more? Who pays the electricity bill?}
+
+\speech{Parmenides}{If the observations do not change, there has been no change.}
+
+\speech{Heraclitus}{That is mistaking the river for a photograph of the river.}
+
+\speech{Socrates}{Can there be nonequilibrium without your experimental definition
+  recognizing it?}
+
+\speech{Aristotle}{Yes, but that depends on the geometry. If the rank $r$ reaches $n-m$,
+  then within that class the dissipation compatible with the equilibrium data is zero.
+  Otherwise, there may be no finite upper bound.}
+
+\speech{Pythagoras}{One deficient rank, and the conclusion jumps from zero to infinity?}
+
+\speech{Aristotle}{Exactly. It is not a matter of trading $10^{-16}$ for a more generous
+  tolerance.}
+
+\speech{Protagoras}{I was just about to suggest that.}
+
+\speech{Plato}{The shadow does not determine the fire.}
+
+\speech{Democritus}{Then let us open the box and look at the hidden degrees of freedom.}
+
+\speech{Diogenes}{Or let us change the confinement and record the transient two-time
+  covariances. We need not open the box if the right experiment can resolve the
+  ambiguity.}
+
+\speech{Socrates}{And what is the difference between proving that the system is in
+  equilibrium and proving that your observation does not contradict it?}
+
+\narration{Aristotle removed the word ``certified'' from the dashboard and wrote ``not
+  contradicted'' in its place. Epicurus requested the cancellation of the cloud
+  subscription.}
+
+\tailpiece
+
+% ======================================================================
+%  CANTO VI — Alexander and the Dimension of the Server
+% ======================================================================
+\canto[Alexander and the\\ Dimension of the Server]
+      {Alexander and the Dimension of the Server}
+
+\narration{Alexander the Great visited the Academy offering unlimited AWS credits.
+  Pythagoras, who was still trying to convert $\sqrt{2}$ into a fraction, ran to welcome
+  him.}
+
+\speech{Alexander}{Ask of me whatever you wish.}
+
+\speech{Diogenes}{Stand out of my monitor.}
+
+\speech{Pythagoras}{With enough capacity, we shall resolve every obstruction.}
+
+\speech{Socrates}{Irrationality included?}
+
+\speech{Pythagoras}{Well\dots{} we shall have more capacity.}
+
+\speech{Plato}{There may be a geometry that requires a particular dimension in order to
+  be realized. That is not the same difficulty as the fraction.}
+
+\speech{Aristotle}{Exactly. Two measurements can have the same Fisher metric at the
+  center and require different dimensions to preserve the metric globally. The
+  constraint changes the nature of the problem.}
+
+\speech{Democritus}{Then I shall add bits.}
+
+\speech{Diogenes}{And what if a saturated realization exists only in dimensions that are
+  multiples of three? Your server of four is no use merely because it is bigger than the
+  one of three.}
+
+\speech{Protagoras}{But I can accept an approximation.}
+
+\speech{Pythagoras}{And in that case we shall have a new problem, with a different
+  condition. Not an exact solution of the previous one.}
+
+\speech{Zeno}{And what if a solution exists, but deciding whether it exists is strongly
+  NP-complete?}
+
+\speech{Aristotle}{That does not show that every instance is impossible. It means there
+  is another obstruction, this time one of complexity.}
+
+\speech{Socrates}{So existing, representing, identifying, and finding are different
+  things.}
+
+\speech{Alexander}{At Gordium, I solved a problem like that with a sword.}
+
+\speech{Socrates}{Did you untie the knot, or swap the problem?}
+
+\speech{Alexander}{But I offered unlimited credits.}
+
+\speech{Epicurus}{The credits are unlimited. The time I am willing to spend configuring
+  IAM is not.}
+
+\narration{Alexander left convinced that conquering Persia had been simpler than
+  managing access permissions to the Academy.}
+
+\tailpiece
+
+% ======================================================================
+%  CANTO VII — The Theory That Did Not Pass Review
+% ======================================================================
+\canto{The Theory That Did Not Pass Review}
+
+\narration{After seven hours of discussion, Plato submitted the manuscript ``A Theory of
+  Everything We Cannot Do.'' The PDF had twenty-three pages and one undefined-reference
+  warning.}
+
+\speech{Plato}{I propose that every obstruction derives from a single ideal form.}
+
+\speech{Aristotle}{Prove it.}
+
+\speech{Plato}{The idea is elegant.}
+
+\speech{Diogenes}{I brought a counterexample.}
+
+\narration{And he set a plucked chicken on the table. Plato recognized the chicken.}
+
+\speech{Socrates}{Before we unify the obstructions, do we even know what they all have
+  in common?}
+
+\speech{Pythagoras}{Mine is arithmetical. It is not solved by increasing the denominator
+  to the very end.}
+
+\speech{Zeno}{Mine concerns the end. I need to know whether the procedure terminates,
+  not merely whether it has a limit.}
+
+\speech{Heraclitus}{Mine concerns that which changes while the observation does not.}
+
+\speech{Parmenides}{I still do not authorize changes to the manuscript.}
+
+\speech{Protagoras}{Mine depends on the tolerance.}
+
+\speech{Democritus}{Mine concerns the resources of representation.}
+
+\speech{Epicurus}{Mine concerns the fact that you are all still working at eleven at
+  night~--- and that somebody walked off with my charger.}
+
+\speech{Aristotle}{We can classify these difficulties without presuming them equivalent.
+  Afterwards, look for theorems that actually relate them.}
+
+\speech{Socrates}{And does a well-posed question guarantee that an answer exists?}
+
+\speech{Diogenes}{No. But it guarantees that Plato will write a book.}
+
+\speech{Plato}{I have already started the second.}
+
+\speech{Socrates}{I will approve the pull request when we know what we are claiming,
+  what the hypotheses are, and what would constitute a counterexample.}
+
+\speech{Diogenes}{I have already merged it into \code{main}.}
+
+\narration{Socrates requested a review. Parmenides disputed the existence of the merge.
+  Heraclitus reported that the repository was already a different one. The PDF still had
+  a warning.}
+
+\tailpiece
+
+% ======================================================================
+%  CANTO VIII — Minutes of the Extraordinary Meeting
+% ======================================================================
+\canto{Minutes of the Extraordinary Meeting}
+
+\narration{Record drawn up by Aristotle, over the objections of everyone present. The
+  resolutions below were approved by majority, except the existence of the majority,
+  contested by Socrates.}
+
+\resolution{I}{A passing test proves no more than its contract allows one to conclude.}
+
+\resolution{II}{An excellent approximation shall not be promoted to exact equality by
+  popular acclaim.}
+
+\resolution{III}{The absence of observed differences does not prove the absence of
+  differences in the system.}
+
+\resolution{IV}{Formulating a question does not oblige nature to supply an answer of the
+  type demanded.}
+
+\resolution{V}{A theory may leave questions open. It may not delete its counterexamples
+  in order to close the manuscript.}
+
+\resolution{VI}{It is forbidden to turn a side discovery into the central objective
+  without recording it in the minutes.}
+
+\pause
+
+\speech{Epicurus}{I further move that no scientific meeting run past dinnertime.}
+
+\speech{Zeno}{Approved, provided we can ever reach that hour.}
+
+\speech{Parmenides}{I object to updating the minutes.}
+
+\speech{Heraclitus}{They are already out of date.}
+
+\speech{Protagoras}{Depends on the version.}
+
+\speech{Democritus}{Depends on the bits.}
+
+\speech{Pythagoras}{Depends on the arithmetic.}
+
+\speech{Plato}{Depends on the ideal form of the minutes.}
+
+\speech{Diogenes}{I saved them as plain text. Good night.}
+
+\narration{The next morning, the philosophers found a new inscription at the entrance to
+  the Academy. It was unsigned; as usual, it was attributed to Socrates, who never wrote
+  a line.}
+
+\inscription{%
+  \insline{Let no one enter here}\\
+  \insline{who is not willing to discover}\\
+  \insline{that they were wrong.}}
+
+\narration{Below it, in charcoal, in another hand: ``And bring your own charger.''}
+
+\tailpiece
+
+% ======================================================================
+%  Closing note and colophon
+% ======================================================================
+\matter{Closing Note}
+
+\notepar{This dialogue is apocryphal in the most honest sense of the word: none of the
+  philosophers gathered here said what is attributed to him, and several of them could
+  never have attended the same meeting. The calendar, as noted, was not consulted.}
+
+\notepar{Tradition lent the props: the inscription over the door of the Academy, which
+  turned away anyone ignorant of geometry; Diogenes' barrel and what he asked of
+  Alexander; the plucked chicken; the drowning of Hippasus; the Gordian knot;
+  Heraclitus' river; the race that Zeno never lets anyone finish. Much of that tradition
+  is apocryphal too~--- which only recommends the method.}
+
+\notepar{The difficulties, however, are no anecdote. A passing test guarantees only what
+  its contract allows one to conclude. The square root of two fits in no fraction,
+  however large the denominator. Converging is not terminating. Identical shadows do not
+  guarantee identical objects. And existing, representing, identifying, and finding
+  remain different verbs.}
+
+\notepar{Counterexamples are welcome: open an issue. Socrates will request more
+  information.}
+
+\colophon{%
+  Set in Palatino (URW Palladio) with pdfLaTeX,\\
+  on A5 paper~--- whose sides ought to be in the ratio\\
+  $\sqrt{2}$ and are in the ratio 210/148.\\
+  Protagoras found the difference to be within tolerance.\par\vspace{2mm}%
+  This file compiles without warnings.\\
+  Plato's manuscript still has one.}
+
+\end{document}

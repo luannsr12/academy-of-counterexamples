@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Academy of Counterexamples</title>
+<style>
+  :root { --paper: #FAF6EC; --ink: #2B2723; --rubric: #8C3B2E; --gold: #B08A4F; --soft: #5A534B; --card: #EFEADF; }
+  html { background: var(--paper); }
+  body {
+    max-width: 34em; margin: 0 auto; padding: 3.5em 1.3em 5em;
+    font: 1.12rem/1.62 "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", "TeX Gyre Pagella", Georgia, serif;
+    color: var(--ink);
+  }
+  h1, h2 { font-weight: normal; text-align: center; line-height: 1.2; text-wrap: balance; }
+  h1 { font-size: 2.5em; margin: 0.6em 0 0.35em; }
+  h2 { font-size: 1.55em; margin: 0 0 1.3em; }
+  h1 + p { text-align: center; font-size: 1.1em; }
+  h1 + p + p { text-align: center; font-size: 0.82em; letter-spacing: 0.09em; text-transform: uppercase; color: var(--rubric); }
+  p { margin: 0 0 0.62em; }
+  em { color: var(--soft); }
+  strong { font-weight: normal; font-variant-caps: small-caps; letter-spacing: 0.045em; color: var(--rubric); }
+  blockquote { margin: 2em auto; padding: 1.1em 0; max-width: 27em; text-align: center; font-style: italic;
+               border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
+  blockquote p { margin: 0 0 0.4em; }
+  blockquote p:last-child { margin-bottom: 0; }
+  blockquote strong { font-style: normal; font-variant-caps: normal; text-transform: uppercase; letter-spacing: 0.085em; color: var(--ink); }
+  hr { border: 0; height: 1px; width: 28%; margin: 3em auto; background: var(--gold); }
+  ul { list-style: none; margin: 0 0 1.2em; padding: 0; text-align: center; }
+  li { margin: 0.3em 0; }
+  code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.86em; }
+  pre { background: var(--card); padding: 0.9em 1.1em; overflow-x: auto; line-height: 1.45; }
+</style>
+</head>
+<body>
+<h1 id="the-academy-of-counterexamples">The Academy of
+Counterexamples</h1>
+<p><em>or, On the Impossibility of Approving a Pull Request</em></p>
+<p>An apocryphal philosophical dialogue · Athens · Python 3 · Satirical
+edition, revised and not yet approved</p>
+<blockquote>
+<p>“Let no one enter here without a Python environment with exact
+arithmetic and a <code>.tex</code> file that compiles without
+warnings.”</p>
+<p>— Inscription over the entrance to the Academy</p>
+</blockquote>
+<hr />
+<h2 id="contents">Contents</h2>
+<ul>
+<li>Persons of the Dialogue</li>
+<li><strong>Canto I</strong> — The Allegory of the Assert</li>
+<li><strong>Canto II</strong> — The Number the World Cannot Hold</li>
+<li><strong>Canto III</strong> — Being, Becoming, and CI/CD</li>
+<li><strong>Canto IV</strong> — The Cave of the Degrees of Freedom</li>
+<li><strong>Canto V</strong> — The Equilibrium of What No One Sees</li>
+<li><strong>Canto VI</strong> — Alexander and the Dimension of the
+Server</li>
+<li><strong>Canto VII</strong> — The Theory That Did Not Pass
+Review</li>
+<li><strong>Canto VIII</strong> — Minutes of the Extraordinary
+Meeting</li>
+<li>Closing Note</li>
+</ul>
+<hr />
+<h2 id="persons-of-the-dialogue">Persons of the Dialogue</h2>
+<ul>
+<li><strong>Socrates</strong>, reviewer. Has questions.</li>
+<li><strong>Plato</strong>, author. Has an idea.</li>
+<li><strong>Aristotle</strong>, maintainer. Has a notebook.</li>
+<li><strong>Diogenes</strong>, resident of a barrel. Has a
+counterexample.</li>
+<li><strong>Pythagoras</strong>, for whom all is number.</li>
+<li><strong>Democritus</strong>, for whom all is bits and void.</li>
+<li><strong>Protagoras</strong>, for whom it all depends.</li>
+<li><strong>Heraclitus</strong>, for whom everything changes.</li>
+<li><strong>Parmenides</strong>, for whom nothing changes.</li>
+<li><strong>Zeno</strong>, for whom nothing ever finishes.</li>
+<li><strong>Epicurus</strong>, for whom it is already dinnertime.</li>
+<li><strong>Alexander the Great</strong>, sponsor. Has credits.</li>
+</ul>
+<p><em>Scene: the Academy, in Athens. Date: unpinned.</em></p>
+<hr />
+<h2 id="canto-i--the-allegory-of-the-assert">Canto I — The Allegory of
+the Assert</h2>
+<p><em>Philosophers from incompatible eras gathered at the Academy. No
+one consulted the calendar: Zeno was still working out how long remained
+until the meeting began. Aristotle opened his notebook.</em></p>
+<p><strong>Aristotle</strong> — Gentlemen, behold the first
+computational demonstration of truth. The residual is 10⁻¹⁶. All tests
+passed.</p>
+<p><strong>Socrates</strong> — You say the test passed because the
+residual was 10⁻¹⁶. But tell me, noble programmer: what is a zero to a
+machine of finite precision? Do you perhaps mistake the absence of an
+error in your <code>assert</code> for the presence of truth in the
+system? And what if there is a hidden degree of freedom laughing at your
+code coverage?</p>
+<p><strong>Aristotle</strong> — We have 100% coverage.</p>
+<p><strong>Diogenes</strong> — And I have 100% coverage of my barrel,
+where I live inside an SSH terminal. That does not prove the
+nonexistence of Athens.</p>
+<p><strong>Plato</strong> — Perhaps there is a perfect zero, of which
+computational zeros are but shadows cast on the wall of the cave.</p>
+<p><strong>Democritus</strong> — Zero is a sequence of bits.</p>
+<p><strong>Plato</strong> — But your zero and mine may have different
+representations. There is even a negative zero — equal to the positive
+one, the standard assures us, except when it isn’t.</p>
+<p><strong>Democritus</strong> — Then there are two zeros.</p>
+<p><strong>Socrates</strong> — And how many zeros does it take to have
+none?</p>
+<p><strong>Aristotle</strong> — For the love of the gods, import
+SymPy.</p>
+<p><strong>Diogenes</strong> — Before importing anything, I have a
+question. What property does your test actually verify?</p>
+<p><strong>Aristotle</strong> — It verifies that the result is close to
+the expected value.</p>
+<p><strong>Socrates</strong> — And who verified that the expected value
+is close to the truth?</p>
+<p><em>Aristotle opened an issue. Socrates requested more information.
+The first meeting adjourned without anyone managing to declare the value
+of zero.</em></p>
+<hr />
+<h2 id="canto-ii--the-number-the-world-cannot-hold">Canto II — The
+Number the World Cannot Hold</h2>
+<p><em>Pythagoras, who until then had kept the dignity of a man who had
+discovered the harmony of the universe, presented his library of
+rational arithmetic.</em></p>
+<p><strong>Pythagoras</strong> — All is number. Behold the perfect
+representation: <code>Fraction</code>. No approximation, no error.</p>
+<p><strong>Diogenes</strong> — Compute the diagonal of this square of
+side one.</p>
+<p><strong>Pythagoras</strong> — The square root of two.</p>
+<p><strong>Diogenes</strong> — Now store that in your class.</p>
+<p><em>Pythagoras typed. The terminal answered without
+blinking:</em></p>
+<pre><code>&gt;&gt;&gt; Fraction(2 ** 0.5)
+Fraction(6369051672525773, 4503599627370496)</code></pre>
+<p><em>Almost the square root of two. The silence that followed was
+deemed the first existential crisis ever logged in a terminal.</em></p>
+<p><strong>Pythagoras</strong> — But I can increase the denominator!</p>
+<p><strong>Socrates</strong> — You can. And at which denominator does
+the square root of two become rational?</p>
+<p><strong>Pythagoras</strong> — Hippasus asked me that very question.
+We closed the issue at sea.</p>
+<p><strong>Protagoras</strong> — Depends on the epsilon. Man is the
+measure of all things. Every developer should choose his own
+tolerance.</p>
+<p><strong>Pythagoras</strong> — But the square of the approximation
+will not be exactly two. There is a residual of 10⁻¹⁶ left over.</p>
+<p><strong>Protagoras</strong> — Works on my machine.</p>
+<p><em>Aristotle, whose tests would have passed as well, quietly closed
+his notebook.</em></p>
+<p><strong>Plato</strong> — The square root of two exists perfectly in
+the world of forms. The problem is your container.</p>
+<p><strong>Aristotle</strong> — We can represent it symbolically, as
+<code>sqrt(2)</code>. We do not need it to be a fraction.</p>
+<p><strong>Democritus</strong> — And that expression is stored in bits,
+too. Therefore, I was right.</p>
+<p><strong>Socrates</strong> — Did you store the root, or instructions
+for operating with it?</p>
+<p><strong>Diogenes</strong> — And when they ask for a decimal with
+infinitely many places, will you hand over the entire computer?</p>
+<p><strong>Pythagoras</strong> — So the number exists, the
+representation exists, but the exact realization in this class does
+not.</p>
+<p><strong>Aristotle</strong> — At last, a useful distinction. Write it
+up as a theorem.</p>
+<p><strong>Protagoras</strong> — I would rather fix it by changing the
+tolerance.</p>
+<p><strong>Diogenes</strong> — I wiped your machine. Now it works
+nowhere: a reproducible result, at last.</p>
+<hr />
+<h2 id="canto-iii--being-becoming-and-cicd">Canto III — Being, Becoming,
+and CI/CD</h2>
+<p><em>Zeno was given the task of publishing the library. The
+continuous-integration dashboard had been showing 87.5% since the
+previous morning.</em></p>
+<p><strong>Zeno</strong> — To reach the end, the pipeline must first
+cover half of what remains. Then half of what still remains. And so
+on.</p>
+<p><strong>Aristotle</strong> — The sum converges to one. A geometric
+series has a limit.</p>
+<p><strong>Zeno</strong> — The CI service bills by the step, not by the
+limit.</p>
+<p><strong>Heraclitus</strong> — There is no problem. No one runs the
+same script twice, for neither the memory pointers nor the state of the
+kernel are the same.</p>
+<p><strong>Parmenides</strong> — Change is an illusion. My repository
+contains only <code>Initial commit</code>.</p>
+<p><strong>Heraclitus</strong> — Show me the hash.</p>
+<p><strong>Parmenides</strong> — Immutable.</p>
+<p><strong>Heraclitus</strong> — And the dependencies?</p>
+<p><strong>Parmenides</strong> — …</p>
+<p><strong>Socrates</strong> — If two runs have different internal
+states but produce exactly the same observation, in what sense are they
+distinct for us?</p>
+<p><strong>Democritus</strong> — In their internal bits, obviously.</p>
+<p><strong>Protagoras</strong> — I do not care about bits that never
+show up in the interface.</p>
+<p><strong>Diogenes</strong> — Until one of them stores your password in
+plain text.</p>
+<p><strong>Heraclitus</strong> — So not every change is observable. I
+will close the issue as <code>wontfix</code>.</p>
+<p><strong>Plato</strong> — Perhaps the equality of the results is the
+ideal form common to both runs.</p>
+<p><strong>Aristotle</strong> — It is called equivalence relative to the
+test protocol. We need not open another department of metaphysics.</p>
+<p><strong>Parmenides</strong> — I agree with the equivalence. I dispute
+the existence of two runs.</p>
+<p><strong>Epicurus</strong> — It is six in the evening. True pleasure —
+ataraxia — consists in not maintaining pipelines that need supervision
+on Sundays.</p>
+<p><em>Zeno refreshed the page: 93.75%. Epicurus went home. The pipeline
+kept converging; the invoice, diverging.</em></p>
+<hr />
+<h2 id="canto-iv--the-cave-of-the-degrees-of-freedom">Canto IV — The
+Cave of the Degrees of Freedom</h2>
+<p><em>Aristotle set before the others a black box with two internal
+states, x and y. The instrument returned only x. He announced that he
+had reconstructed the system.</em></p>
+<p><strong>Socrates</strong> — Did you reconstruct x, or the box?</p>
+<p><strong>Aristotle</strong> — I know the instrument’s every response
+perfectly.</p>
+<p><strong>Diogenes</strong> — Then look at this. One box contains (1,
+0); the other, (1, 999). Your instrument answers “one” for both.</p>
+<p><strong>Plato</strong> — As in the cave: identical shadows, distinct
+objects.</p>
+<p><strong>Protagoras</strong> — To me, they are the same box.</p>
+<p><strong>Democritus</strong> — To me, they are different boxes. The
+second has other bits.</p>
+<p><strong>Socrates</strong> — And if the question is the value of
+x?</p>
+<p><strong>Protagoras</strong> — One.</p>
+<p><strong>Socrates</strong> — And if the question is the value of
+y?</p>
+<p><strong>Protagoras</strong> — I do not know.</p>
+<p><em>Socrates noted down the first correct answer of the
+meeting.</em></p>
+<p><strong>Aristotle</strong> — The experiment, then, is sufficient for
+one property and insufficient for the other. One need not know the whole
+box to answer the first question.</p>
+<p><strong>Pythagoras</strong> — I can add a second reading: x + y. Then
+we recover y by exact subtraction. Subtraction I can still do.</p>
+<p><strong>Zeno</strong> — But how many probes are needed?</p>
+<p><strong>Diogenes</strong> — Two readings in this protocol; if all we
+want is y and we can measure it directly, one will do. Do not invent
+infinitely many steps to justify your pipeline.</p>
+<p><strong>Heraclitus</strong> — And if y changes between readings?</p>
+<p><strong>Aristotle</strong> — Then the preparation must guarantee that
+the readings are comparable, or else we must incorporate the
+dynamics.</p>
+<p><strong>Plato</strong> — The cave is getting rather complicated.</p>
+<p><strong>Socrates</strong> — It was not the cave that got complicated.
+It was our question.</p>
+<p><em>Diogenes opened a one-line pull request against the
+<code>README</code>: “Complete coverage of what we chose to observe is
+not complete coverage of what exists.” In review, Socrates asked for a
+definition of “exists.”</em></p>
+<hr />
+<h2 id="canto-v--the-equilibrium-of-what-no-one-sees">Canto V — The
+Equilibrium of What No One Sees</h2>
+<p><em>To restore his prestige, Aristotle brought in two Langevin
+systems. He guaranteed that both were in equilibrium, since they
+exhibited the same response and the same observed fluctuations.</em></p>
+<p><strong>Diogenes</strong> — The same response at all times?</p>
+<p><strong>Aristotle</strong> — Yes.</p>
+<p><strong>Diogenes</strong> — The same covariance?</p>
+<p><strong>Aristotle</strong> — Yes.</p>
+<p><strong>Diogenes</strong> — Then, under the right conditions, I can
+keep exactly those observations and build a system that dissipates
+arbitrarily more energy.</p>
+<p><em>Epicurus, who had come back only to fetch his charger, stopped at
+the door.</em></p>
+<p><strong>Epicurus</strong> — Arbitrarily more? Who pays the
+electricity bill?</p>
+<p><strong>Parmenides</strong> — If the observations do not change,
+there has been no change.</p>
+<p><strong>Heraclitus</strong> — That is mistaking the river for a
+photograph of the river.</p>
+<p><strong>Socrates</strong> — Can there be nonequilibrium without your
+experimental definition recognizing it?</p>
+<p><strong>Aristotle</strong> — Yes, but that depends on the geometry.
+If the rank r reaches n − m, then within that class the dissipation
+compatible with the equilibrium data is zero. Otherwise, there may be no
+finite upper bound.</p>
+<p><strong>Pythagoras</strong> — One deficient rank, and the conclusion
+jumps from zero to infinity?</p>
+<p><strong>Aristotle</strong> — Exactly. It is not a matter of trading
+10⁻¹⁶ for a more generous tolerance.</p>
+<p><strong>Protagoras</strong> — I was just about to suggest that.</p>
+<p><strong>Plato</strong> — The shadow does not determine the fire.</p>
+<p><strong>Democritus</strong> — Then let us open the box and look at
+the hidden degrees of freedom.</p>
+<p><strong>Diogenes</strong> — Or let us change the confinement and
+record the transient two-time covariances. We need not open the box if
+the right experiment can resolve the ambiguity.</p>
+<p><strong>Socrates</strong> — And what is the difference between
+proving that the system is in equilibrium and proving that your
+observation does not contradict it?</p>
+<p><em>Aristotle removed the word “certified” from the dashboard and
+wrote “not contradicted” in its place. Epicurus requested the
+cancellation of the cloud subscription.</em></p>
+<hr />
+<h2 id="canto-vi--alexander-and-the-dimension-of-the-server">Canto VI —
+Alexander and the Dimension of the Server</h2>
+<p><em>Alexander the Great visited the Academy offering unlimited AWS
+credits. Pythagoras, who was still trying to convert √2 into a fraction,
+ran to welcome him.</em></p>
+<p><strong>Alexander</strong> — Ask of me whatever you wish.</p>
+<p><strong>Diogenes</strong> — Stand out of my monitor.</p>
+<p><strong>Pythagoras</strong> — With enough capacity, we shall resolve
+every obstruction.</p>
+<p><strong>Socrates</strong> — Irrationality included?</p>
+<p><strong>Pythagoras</strong> — Well… we shall have more capacity.</p>
+<p><strong>Plato</strong> — There may be a geometry that requires a
+particular dimension in order to be realized. That is not the same
+difficulty as the fraction.</p>
+<p><strong>Aristotle</strong> — Exactly. Two measurements can have the
+same Fisher metric at the center and require different dimensions to
+preserve the metric globally. The constraint changes the nature of the
+problem.</p>
+<p><strong>Democritus</strong> — Then I shall add bits.</p>
+<p><strong>Diogenes</strong> — And what if a saturated realization
+exists only in dimensions that are multiples of three? Your server of
+four is no use merely because it is bigger than the one of three.</p>
+<p><strong>Protagoras</strong> — But I can accept an approximation.</p>
+<p><strong>Pythagoras</strong> — And in that case we shall have a new
+problem, with a different condition. Not an exact solution of the
+previous one.</p>
+<p><strong>Zeno</strong> — And what if a solution exists, but deciding
+whether it exists is strongly NP-complete?</p>
+<p><strong>Aristotle</strong> — That does not show that every instance
+is impossible. It means there is another obstruction, this time one of
+complexity.</p>
+<p><strong>Socrates</strong> — So existing, representing, identifying,
+and finding are different things.</p>
+<p><strong>Alexander</strong> — At Gordium, I solved a problem like that
+with a sword.</p>
+<p><strong>Socrates</strong> — Did you untie the knot, or swap the
+problem?</p>
+<p><strong>Alexander</strong> — But I offered unlimited credits.</p>
+<p><strong>Epicurus</strong> — The credits are unlimited. The time I am
+willing to spend configuring IAM is not.</p>
+<p><em>Alexander left convinced that conquering Persia had been simpler
+than managing access permissions to the Academy.</em></p>
+<hr />
+<h2 id="canto-vii--the-theory-that-did-not-pass-review">Canto VII — The
+Theory That Did Not Pass Review</h2>
+<p><em>After seven hours of discussion, Plato submitted the manuscript
+“A Theory of Everything We Cannot Do.” The PDF had twenty-three pages
+and one undefined-reference warning.</em></p>
+<p><strong>Plato</strong> — I propose that every obstruction derives
+from a single ideal form.</p>
+<p><strong>Aristotle</strong> — Prove it.</p>
+<p><strong>Plato</strong> — The idea is elegant.</p>
+<p><strong>Diogenes</strong> — I brought a counterexample.</p>
+<p><em>And he set a plucked chicken on the table. Plato recognized the
+chicken.</em></p>
+<p><strong>Socrates</strong> — Before we unify the obstructions, do we
+even know what they all have in common?</p>
+<p><strong>Pythagoras</strong> — Mine is arithmetical. It is not solved
+by increasing the denominator to the very end.</p>
+<p><strong>Zeno</strong> — Mine concerns the end. I need to know whether
+the procedure terminates, not merely whether it has a limit.</p>
+<p><strong>Heraclitus</strong> — Mine concerns that which changes while
+the observation does not.</p>
+<p><strong>Parmenides</strong> — I still do not authorize changes to the
+manuscript.</p>
+<p><strong>Protagoras</strong> — Mine depends on the tolerance.</p>
+<p><strong>Democritus</strong> — Mine concerns the resources of
+representation.</p>
+<p><strong>Epicurus</strong> — Mine concerns the fact that you are all
+still working at eleven at night — and that somebody walked off with my
+charger.</p>
+<p><strong>Aristotle</strong> — We can classify these difficulties
+without presuming them equivalent. Afterwards, look for theorems that
+actually relate them.</p>
+<p><strong>Socrates</strong> — And does a well-posed question guarantee
+that an answer exists?</p>
+<p><strong>Diogenes</strong> — No. But it guarantees that Plato will
+write a book.</p>
+<p><strong>Plato</strong> — I have already started the second.</p>
+<p><strong>Socrates</strong> — I will approve the pull request when we
+know what we are claiming, what the hypotheses are, and what would
+constitute a counterexample.</p>
+<p><strong>Diogenes</strong> — I have already merged it into
+<code>main</code>.</p>
+<p><em>Socrates requested a review. Parmenides disputed the existence of
+the merge. Heraclitus reported that the repository was already a
+different one. The PDF still had a warning.</em></p>
+<hr />
+<h2 id="canto-viii--minutes-of-the-extraordinary-meeting">Canto VIII —
+Minutes of the Extraordinary Meeting</h2>
+<p><em>Record drawn up by Aristotle, over the objections of everyone
+present. The resolutions below were approved by majority, except the
+existence of the majority, contested by Socrates.</em></p>
+<p><strong>Resolution I</strong> — A passing test proves no more than
+its contract allows one to conclude.</p>
+<p><strong>Resolution II</strong> — An excellent approximation shall not
+be promoted to exact equality by popular acclaim.</p>
+<p><strong>Resolution III</strong> — The absence of observed differences
+does not prove the absence of differences in the system.</p>
+<p><strong>Resolution IV</strong> — Formulating a question does not
+oblige nature to supply an answer of the type demanded.</p>
+<p><strong>Resolution V</strong> — A theory may leave questions open. It
+may not delete its counterexamples in order to close the manuscript.</p>
+<p><strong>Resolution VI</strong> — It is forbidden to turn a side
+discovery into the central objective without recording it in the
+minutes.</p>
+<p><strong>Epicurus</strong> — I further move that no scientific meeting
+run past dinnertime.</p>
+<p><strong>Zeno</strong> — Approved, provided we can ever reach that
+hour.</p>
+<p><strong>Parmenides</strong> — I object to updating the minutes.</p>
+<p><strong>Heraclitus</strong> — They are already out of date.</p>
+<p><strong>Protagoras</strong> — Depends on the version.</p>
+<p><strong>Democritus</strong> — Depends on the bits.</p>
+<p><strong>Pythagoras</strong> — Depends on the arithmetic.</p>
+<p><strong>Plato</strong> — Depends on the ideal form of the
+minutes.</p>
+<p><strong>Diogenes</strong> — I saved them as plain text. Good
+night.</p>
+<p><em>The next morning, the philosophers found a new inscription at the
+entrance to the Academy. It was unsigned; as usual, it was attributed to
+Socrates, who never wrote a line.</em></p>
+<blockquote>
+<p><strong>Let no one enter here who is not willing to discover that
+they were wrong.</strong></p>
+</blockquote>
+<p><em>Below it, in charcoal, in another hand: “And bring your own
+charger.”</em></p>
+<hr />
+<h2 id="closing-note">Closing Note</h2>
+<p>This dialogue is apocryphal in the most honest sense of the word:
+none of the philosophers gathered here said what is attributed to him,
+and several of them could never have attended the same meeting. The
+calendar, as noted, was not consulted.</p>
+<p>Tradition lent the props: the inscription over the door of the
+Academy, which turned away anyone ignorant of geometry; Diogenes’ barrel
+and what he asked of Alexander; the plucked chicken; the drowning of
+Hippasus; the Gordian knot; Heraclitus’ river; the race that Zeno never
+lets anyone finish. Much of that tradition is apocryphal too — which
+only recommends the method.</p>
+<p>The difficulties, however, are no anecdote. A passing test guarantees
+only what its contract allows one to conclude. The square root of two
+fits in no fraction, however large the denominator. Converging is not
+terminating. Identical shadows do not guarantee identical objects. And
+existing, representing, identifying, and finding remain different
+verbs.</p>
+<p>Counterexamples are welcome: open an issue. Socrates will request
+more information.</p>
+<hr />
+<p><em>Markdown edition: its appearance depends on where it is
+published. Protagoras considers this a feature.</em></p>
+</body>
+</html>

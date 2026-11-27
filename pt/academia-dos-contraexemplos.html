@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Academia dos Contraexemplos</title>
+<style>
+  :root { --paper: #FAF6EC; --ink: #2B2723; --rubric: #8C3B2E; --gold: #B08A4F; --soft: #5A534B; --card: #EFEADF; }
+  html { background: var(--paper); }
+  body {
+    max-width: 34em; margin: 0 auto; padding: 3.5em 1.3em 5em;
+    font: 1.12rem/1.62 "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", "TeX Gyre Pagella", Georgia, serif;
+    color: var(--ink);
+  }
+  h1, h2 { font-weight: normal; text-align: center; line-height: 1.2; text-wrap: balance; }
+  h1 { font-size: 2.5em; margin: 0.6em 0 0.35em; }
+  h2 { font-size: 1.55em; margin: 0 0 1.3em; }
+  h1 + p { text-align: center; font-size: 1.1em; }
+  h1 + p + p { text-align: center; font-size: 0.82em; letter-spacing: 0.09em; text-transform: uppercase; color: var(--rubric); }
+  p { margin: 0 0 0.62em; }
+  em { color: var(--soft); }
+  strong { font-weight: normal; font-variant-caps: small-caps; letter-spacing: 0.045em; color: var(--rubric); }
+  blockquote { margin: 2em auto; padding: 1.1em 0; max-width: 27em; text-align: center; font-style: italic;
+               border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
+  blockquote p { margin: 0 0 0.4em; }
+  blockquote p:last-child { margin-bottom: 0; }
+  blockquote strong { font-style: normal; font-variant-caps: normal; text-transform: uppercase; letter-spacing: 0.085em; color: var(--ink); }
+  hr { border: 0; height: 1px; width: 28%; margin: 3em auto; background: var(--gold); }
+  ul { list-style: none; margin: 0 0 1.2em; padding: 0; text-align: center; }
+  li { margin: 0.3em 0; }
+  code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 0.86em; }
+  pre { background: var(--card); padding: 0.9em 1.1em; overflow-x: auto; line-height: 1.45; }
+</style>
+</head>
+<body>
+<h1 id="a-academia-dos-contraexemplos">A Academia dos
+Contraexemplos</h1>
+<p><em>ou Da impossibilidade de aprovar um pull request</em></p>
+<p>Um diálogo filosófico apócrifo · Atenas · Python 3 · Edição satírica,
+revista e ainda não aprovada</p>
+<blockquote>
+<p>“Não entre aqui quem não tiver um ambiente Python com aritmética
+exata e um arquivo <code>.tex</code> compilando sem warnings.”</p>
+<p>— Inscrição à entrada da Academia</p>
+</blockquote>
+<hr />
+<h2 id="sumário">Sumário</h2>
+<ul>
+<li>Personagens do diálogo</li>
+<li><strong>Canto I</strong> — A alegoria do assert</li>
+<li><strong>Canto II</strong> — O número que não cabe no mundo</li>
+<li><strong>Canto III</strong> — O ser, o devir e o CI/CD</li>
+<li><strong>Canto IV</strong> — A caverna dos graus de liberdade</li>
+<li><strong>Canto V</strong> — O equilíbrio daquilo que ninguém vê</li>
+<li><strong>Canto VI</strong> — Alexandre e a dimensão do servidor</li>
+<li><strong>Canto VII</strong> — A teoria que não passou no review</li>
+<li><strong>Canto VIII</strong> — Ata da reunião extraordinária</li>
+<li>Nota de encerramento</li>
+</ul>
+<hr />
+<h2 id="personagens-do-diálogo">Personagens do diálogo</h2>
+<ul>
+<li><strong>Sócrates</strong>, revisor. Tem perguntas.</li>
+<li><strong>Platão</strong>, autor. Tem uma ideia.</li>
+<li><strong>Aristóteles</strong>, mantenedor. Tem um notebook.</li>
+<li><strong>Diógenes</strong>, morador de um barril. Tem um
+contraexemplo.</li>
+<li><strong>Pitágoras</strong>, para quem tudo é número.</li>
+<li><strong>Demócrito</strong>, para quem tudo são bits e vazio.</li>
+<li><strong>Protágoras</strong>, para quem tudo depende.</li>
+<li><strong>Heráclito</strong>, para quem tudo muda.</li>
+<li><strong>Parmênides</strong>, para quem nada muda.</li>
+<li><strong>Zenão</strong>, para quem nada termina.</li>
+<li><strong>Epicuro</strong>, para quem já é hora do jantar.</li>
+<li><strong>Alexandre, o Grande</strong>, patrocinador. Tem
+créditos.</li>
+</ul>
+<p><em>Cena: a Academia, em Atenas. Época: não fixada.</em></p>
+<hr />
+<h2 id="canto-i--a-alegoria-do-assert">Canto I — A alegoria do
+assert</h2>
+<p><em>Reuniram-se na Academia filósofos de épocas incompatíveis.
+Ninguém consultou o calendário: Zenão ainda calculava quanto faltava
+para a reunião começar. Aristóteles abriu o notebook.</em></p>
+<p><strong>Aristóteles</strong> — Senhores, eis a primeira demonstração
+computacional da verdade. O resíduo é 10⁻¹⁶. Todos os testes
+passaram.</p>
+<p><strong>Sócrates</strong> — Dizes que o teste passou porque o resíduo
+foi 10⁻¹⁶. Mas dize-me, nobre programador: o que é um zero para uma
+máquina de precisão finita? Acaso confundes a ausência de erro no teu
+<code>assert</code> com a presença da verdade no sistema? E se houver um
+grau de liberdade oculto rindo da tua cobertura de código?</p>
+<p><strong>Aristóteles</strong> — Temos 100% de cobertura.</p>
+<p><strong>Diógenes</strong> — E eu tenho 100% de cobertura do meu
+barril, onde moro dentro de um terminal SSH. Isso não demonstra a
+inexistência de Atenas.</p>
+<p><strong>Platão</strong> — Talvez exista um zero perfeito, do qual os
+zeros computacionais sejam apenas sombras projetadas na caverna.</p>
+<p><strong>Demócrito</strong> — O zero é uma sequência de bits.</p>
+<p><strong>Platão</strong> — Mas o teu zero e o meu podem ter
+representações diferentes. Há até um zero negativo — igual ao positivo,
+garante o padrão, exceto quando não é.</p>
+<p><strong>Demócrito</strong> — Então são dois zeros.</p>
+<p><strong>Sócrates</strong> — E quantos zeros são necessários para que
+não haja nenhum?</p>
+<p><strong>Aristóteles</strong> — Pelo amor dos deuses, importem o
+SymPy.</p>
+<p><strong>Diógenes</strong> — Antes de importar qualquer coisa, tenho
+uma pergunta. Que propriedade o teu teste realmente verifica?</p>
+<p><strong>Aristóteles</strong> — Verifica se o resultado está próximo
+do esperado.</p>
+<p><strong>Sócrates</strong> — E quem verificou se o esperado está
+próximo da verdade?</p>
+<p><em>Aristóteles abriu uma issue. Sócrates solicitou mais informações.
+A primeira reunião terminou sem que ninguém conseguisse declarar o valor
+de zero.</em></p>
+<hr />
+<h2 id="canto-ii--o-número-que-não-cabe-no-mundo">Canto II — O número
+que não cabe no mundo</h2>
+<p><em>Pitágoras, que até então mantinha a dignidade de quem descobrira
+a harmonia do universo, apresentou a sua biblioteca de aritmética
+racional.</em></p>
+<p><strong>Pitágoras</strong> — Tudo é número. Eis a representação
+perfeita: <code>Fraction</code>. Nenhuma aproximação, nenhum erro.</p>
+<p><strong>Diógenes</strong> — Calcula a diagonal deste quadrado de lado
+um.</p>
+<p><strong>Pitágoras</strong> — A raiz de dois.</p>
+<p><strong>Diógenes</strong> — Agora guarda isso na tua classe.</p>
+<p><em>Pitágoras digitou. O terminal respondeu sem pestanejar:</em></p>
+<pre><code>&gt;&gt;&gt; Fraction(2 ** 0.5)
+Fraction(6369051672525773, 4503599627370496)</code></pre>
+<p><em>Quase a raiz de dois. O silêncio que se seguiu foi considerado a
+primeira crise existencial registrada em um terminal.</em></p>
+<p><strong>Pitágoras</strong> — Mas eu posso aumentar o denominador!</p>
+<p><strong>Sócrates</strong> — Podes. E em qual denominador a raiz de
+dois se torna racional?</p>
+<p><strong>Pitágoras</strong> — Hipaso fez-me essa mesma pergunta.
+Fechamos a issue no mar.</p>
+<p><strong>Protágoras</strong> — Depende do épsilon. O homem é a medida
+de todas as coisas. Cada desenvolvedor deveria escolher a sua própria
+tolerância.</p>
+<p><strong>Pitágoras</strong> — Mas o quadrado da aproximação não será
+exatamente dois. Sobra um resíduo de 10⁻¹⁶.</p>
+<p><strong>Protágoras</strong> — No meu ambiente funciona.</p>
+<p><em>Aristóteles, cujos testes também teriam passado, fechou
+discretamente o notebook.</em></p>
+<p><strong>Platão</strong> — A raiz de dois existe perfeitamente no
+mundo das formas. O problema é o teu recipiente.</p>
+<p><strong>Aristóteles</strong> — Podemos representá-la simbolicamente,
+como <code>sqrt(2)</code>. Não precisamos que ela seja uma fração.</p>
+<p><strong>Demócrito</strong> — E essa expressão também é armazenada em
+bits. Portanto, eu estava certo.</p>
+<p><strong>Sócrates</strong> — Armazenaste a raiz ou instruções para
+operar com ela?</p>
+<p><strong>Diógenes</strong> — E quando pedirem um decimal com infinitas
+casas, vais entregar o computador inteiro?</p>
+<p><strong>Pitágoras</strong> — Então o número existe, a representação
+existe, mas a realização exata nesta classe não existe.</p>
+<p><strong>Aristóteles</strong> — Finalmente, uma distinção útil.
+Escreve isso como teorema.</p>
+<p><strong>Protágoras</strong> — Eu preferia resolver alterando a
+tolerância.</p>
+<p><strong>Diógenes</strong> — Apaguei o teu ambiente. Agora funciona em
+lugar nenhum — enfim, um resultado reprodutível.</p>
+<hr />
+<h2 id="canto-iii--o-ser-o-devir-e-o-cicd">Canto III — O ser, o devir e
+o CI/CD</h2>
+<p><em>Zenão recebeu a tarefa de publicar a biblioteca. O painel de
+integração contínua marcava 87,5% desde a manhã anterior.</em></p>
+<p><strong>Zenão</strong> — Para chegar ao fim, o pipeline precisa antes
+percorrer metade do que falta. Depois, metade do que ainda falta. E
+assim por diante.</p>
+<p><strong>Aristóteles</strong> — A soma converge para um. A série
+geométrica tem limite.</p>
+<p><strong>Zenão</strong> — O serviço de CI cobra por etapa, não por
+limite.</p>
+<p><strong>Heráclito</strong> — Não há problema. Ninguém executa duas
+vezes o mesmo script, pois nem os ponteiros de memória nem o estado do
+kernel são os mesmos.</p>
+<p><strong>Parmênides</strong> — A mudança é ilusão. O meu repositório
+contém apenas <code>Initial commit</code>.</p>
+<p><strong>Heráclito</strong> — Mostra o hash.</p>
+<p><strong>Parmênides</strong> — Imutável.</p>
+<p><strong>Heráclito</strong> — E as dependências?</p>
+<p><strong>Parmênides</strong> — …</p>
+<p><strong>Sócrates</strong> — Se duas execuções possuem estados
+internos diferentes, mas produzem exatamente a mesma observação, em que
+sentido são distintas para nós?</p>
+<p><strong>Demócrito</strong> — Nos bits internos, evidentemente.</p>
+<p><strong>Protágoras</strong> — Não me importam os bits que não
+aparecem na interface.</p>
+<p><strong>Diógenes</strong> — Até um deles guardar a tua senha em texto
+puro.</p>
+<p><strong>Heráclito</strong> — Então nem toda mudança é observável.
+Fecharei a issue como <code>wontfix</code>.</p>
+<p><strong>Platão</strong> — Talvez a igualdade dos resultados seja a
+forma ideal comum às duas execuções.</p>
+<p><strong>Aristóteles</strong> — Chama-se equivalência relativa ao
+protocolo de teste. Não precisamos abrir outro departamento de
+metafísica.</p>
+<p><strong>Parmênides</strong> — Concordo com a equivalência. Discordo
+da existência de duas execuções.</p>
+<p><strong>Epicuro</strong> — São seis da tarde. O verdadeiro prazer — a
+ataraxia — consiste em não manter pipelines que precisem de supervisão
+aos domingos.</p>
+<p><em>Zenão atualizou a página: 93,75%. Epicuro foi embora. O pipeline
+continuou convergindo; a fatura, divergindo.</em></p>
+<hr />
+<h2 id="canto-iv--a-caverna-dos-graus-de-liberdade">Canto IV — A caverna
+dos graus de liberdade</h2>
+<p><em>Aristóteles colocou diante dos demais uma caixa-preta com dois
+estados internos, x e y. O instrumento devolvia apenas x. Anunciou que
+havia reconstruído o sistema.</em></p>
+<p><strong>Sócrates</strong> — Reconstruíste x ou a caixa?</p>
+<p><strong>Aristóteles</strong> — Conheço perfeitamente todas as
+respostas do instrumento.</p>
+<p><strong>Diógenes</strong> — Então olha isto. Uma caixa contém (1, 0);
+a outra, (1, 999). O teu instrumento responde “um” em ambas.</p>
+<p><strong>Platão</strong> — Tal como na caverna: sombras idênticas,
+objetos distintos.</p>
+<p><strong>Protágoras</strong> — Para mim, são a mesma caixa.</p>
+<p><strong>Demócrito</strong> — Para mim, são caixas diferentes. A
+segunda tem outros bits.</p>
+<p><strong>Sócrates</strong> — E se a pergunta for quanto vale x?</p>
+<p><strong>Protágoras</strong> — Um.</p>
+<p><strong>Sócrates</strong> — E se a pergunta for quanto vale y?</p>
+<p><strong>Protágoras</strong> — Não sei.</p>
+<p><em>Sócrates registrou a primeira resposta correta da
+reunião.</em></p>
+<p><strong>Aristóteles</strong> — Portanto, o experimento é suficiente
+para uma propriedade e insuficiente para outra. Não é preciso conhecer a
+caixa inteira para responder à primeira pergunta.</p>
+<p><strong>Pitágoras</strong> — Posso acrescentar uma segunda leitura: x
++ y. Assim recuperaremos y por subtração exata. Subtrair, eu ainda
+sei.</p>
+<p><strong>Zenão</strong> — Mas quantas sondas são necessárias?</p>
+<p><strong>Diógenes</strong> — Duas leituras neste protocolo; se só
+queremos y e podemos medi-lo diretamente, basta uma. Não inventes
+infinitos passos para justificar o teu pipeline.</p>
+<p><strong>Heráclito</strong> — E se y mudar entre as leituras?</p>
+<p><strong>Aristóteles</strong> — Então a preparação precisa garantir
+que as leituras sejam comparáveis, ou devemos incorporar a dinâmica.</p>
+<p><strong>Platão</strong> — A caverna está ficando bastante
+complicada.</p>
+<p><strong>Sócrates</strong> — Não foi a caverna que se complicou. Foi a
+nossa pergunta.</p>
+<p><em>Diógenes abriu um pull request de uma linha no
+<code>README</code>: “Cobertura completa do que decidimos observar não é
+cobertura completa do que existe.” Na revisão, Sócrates pediu a
+definição de “existe”.</em></p>
+<hr />
+<h2 id="canto-v--o-equilíbrio-daquilo-que-ninguém-vê">Canto V — O
+equilíbrio daquilo que ninguém vê</h2>
+<p><em>Para recuperar o prestígio, Aristóteles trouxe dois sistemas de
+Langevin. Garantiu que ambos estavam em equilíbrio, pois apresentavam a
+mesma resposta e as mesmas flutuações observadas.</em></p>
+<p><strong>Diógenes</strong> — Mesma resposta em todos os tempos?</p>
+<p><strong>Aristóteles</strong> — Sim.</p>
+<p><strong>Diógenes</strong> — Mesma covariância?</p>
+<p><strong>Aristóteles</strong> — Sim.</p>
+<p><strong>Diógenes</strong> — Então, sob as condições adequadas, posso
+manter exatamente essas observações e construir um sistema que dissipa
+arbitrariamente mais energia.</p>
+<p><em>Epicuro, que voltara apenas para buscar o carregador, deteve-se à
+porta.</em></p>
+<p><strong>Epicuro</strong> — Arbitrariamente mais? Quem paga a conta de
+luz?</p>
+<p><strong>Parmênides</strong> — Se as observações não mudam, não houve
+mudança.</p>
+<p><strong>Heráclito</strong> — Isso é confundir o rio com a fotografia
+do rio.</p>
+<p><strong>Sócrates</strong> — Pode haver desequilíbrio sem que a tua
+definição experimental o reconheça?</p>
+<p><strong>Aristóteles</strong> — Sim, mas isso depende da geometria. Se
+o posto r atingir n − m, nessa classe a dissipação compatível com os
+dados de equilíbrio é zero. Caso contrário, pode não existir cota
+superior finita.</p>
+<p><strong>Pitágoras</strong> — Um posto deficiente e a conclusão salta
+de zero para infinito?</p>
+<p><strong>Aristóteles</strong> — Exatamente. Não se trata de trocar
+10⁻¹⁶ por uma tolerância mais generosa.</p>
+<p><strong>Protágoras</strong> — Eu estava prestes a sugerir isso.</p>
+<p><strong>Platão</strong> — A sombra não determina o fogo.</p>
+<p><strong>Demócrito</strong> — Então abramos a caixa e olhemos os graus
+de liberdade ocultos.</p>
+<p><strong>Diógenes</strong> — Ou mudemos o confinamento e registremos
+as covariâncias transientes de dois tempos. Não precisamos abrir a caixa
+se o experimento certo consegue resolver a ambiguidade.</p>
+<p><strong>Sócrates</strong> — E qual é a diferença entre provar que o
+sistema está em equilíbrio e provar que a tua observação não o
+contradiz?</p>
+<p><em>Aristóteles retirou do painel a palavra “certificado” e escreveu
+no lugar “não contradito”. Epicuro solicitou o cancelamento da
+assinatura de nuvem.</em></p>
+<hr />
+<h2 id="canto-vi--alexandre-e-a-dimensão-do-servidor">Canto VI —
+Alexandre e a dimensão do servidor</h2>
+<p><em>Alexandre, o Grande, visitou a Academia oferecendo créditos
+ilimitados de AWS. Pitágoras, que ainda tentava converter √2 em fração,
+correu para recebê-lo.</em></p>
+<p><strong>Alexandre</strong> — Pede-me o que quiseres.</p>
+<p><strong>Diógenes</strong> — Sai da frente do meu monitor.</p>
+<p><strong>Pitágoras</strong> — Com capacidade suficiente, resolveremos
+todas as obstruções.</p>
+<p><strong>Sócrates</strong> — Inclusive a irracionalidade?</p>
+<p><strong>Pitágoras</strong> — Bem… teremos mais capacidade.</p>
+<p><strong>Platão</strong> — Pode haver uma geometria que exija
+determinada dimensão para ser realizada. Não é a mesma dificuldade da
+fração.</p>
+<p><strong>Aristóteles</strong> — Exato. Duas medições podem ter a mesma
+métrica de Fisher no centro e exigir dimensões diferentes para preservar
+a métrica globalmente. A restrição muda a natureza do problema.</p>
+<p><strong>Demócrito</strong> — Então acrescentarei bits.</p>
+<p><strong>Diógenes</strong> — E se uma realização saturada só existir
+em dimensões múltiplas de três? O teu servidor de quatro não serve só
+porque é maior que o de três.</p>
+<p><strong>Protágoras</strong> — Mas posso aceitar uma aproximação.</p>
+<p><strong>Pitágoras</strong> — E nesse caso teremos um novo problema,
+com uma condição diferente. Não uma solução exata do anterior.</p>
+<p><strong>Zenão</strong> — E se existir solução, mas decidir se ela
+existe for fortemente NP-completo?</p>
+<p><strong>Aristóteles</strong> — Isso não demonstra que toda instância
+é impossível. Significa que há outra obstrução, agora de
+complexidade.</p>
+<p><strong>Sócrates</strong> — Portanto, existir, representar,
+identificar e encontrar são coisas diferentes.</p>
+<p><strong>Alexandre</strong> — Em Górdio, resolvi um problema desses
+com a espada.</p>
+<p><strong>Sócrates</strong> — Desataste o nó ou trocaste de
+problema?</p>
+<p><strong>Alexandre</strong> — Mas eu ofereci créditos ilimitados.</p>
+<p><strong>Epicuro</strong> — Os créditos são ilimitados. O tempo que
+desejo passar configurando IAM não é.</p>
+<p><em>Alexandre saiu convencido de que conquistar a Pérsia havia sido
+mais simples do que administrar permissões de acesso à
+Academia.</em></p>
+<hr />
+<h2 id="canto-vii--a-teoria-que-não-passou-no-review">Canto VII — A
+teoria que não passou no review</h2>
+<p><em>Após sete horas de discussão, Platão submeteu o manuscrito
+“Teoria de Tudo o Que Não Podemos Fazer”. O PDF tinha vinte e três
+páginas e um warning de referência indefinida.</em></p>
+<p><strong>Platão</strong> — Proponho que toda obstrução decorra de uma
+única forma ideal.</p>
+<p><strong>Aristóteles</strong> — Demonstra.</p>
+<p><strong>Platão</strong> — A ideia é elegante.</p>
+<p><strong>Diógenes</strong> — Trouxe um contraexemplo.</p>
+<p><em>E pôs sobre a mesa um frango depenado. Platão reconheceu o
+frango.</em></p>
+<p><strong>Sócrates</strong> — Antes de unificar as obstruções, sabemos
+sequer o que todas têm em comum?</p>
+<p><strong>Pitágoras</strong> — A minha é aritmética. Não se resolve
+aumentando o denominador até o fim.</p>
+<p><strong>Zenão</strong> — A minha envolve o fim. Preciso saber se o
+procedimento termina, não apenas se possui um limite.</p>
+<p><strong>Heráclito</strong> — A minha envolve aquilo que muda sem que
+a observação mude.</p>
+<p><strong>Parmênides</strong> — Continuo sem autorizar mudanças no
+manuscrito.</p>
+<p><strong>Protágoras</strong> — A minha depende da tolerância.</p>
+<p><strong>Demócrito</strong> — A minha envolve os recursos de
+representação.</p>
+<p><strong>Epicuro</strong> — A minha envolve o fato de que vocês ainda
+estão trabalhando às onze da noite — e de que alguém ficou com o meu
+carregador.</p>
+<p><strong>Aristóteles</strong> — Podemos classificar essas dificuldades
+sem presumir que sejam equivalentes. Depois, procurar teoremas que
+realmente as relacionem.</p>
+<p><strong>Sócrates</strong> — E uma pergunta bem formulada garante que
+exista uma resposta?</p>
+<p><strong>Diógenes</strong> — Não. Mas garante que Platão vai escrever
+um livro.</p>
+<p><strong>Platão</strong> — Já comecei o segundo.</p>
+<p><strong>Sócrates</strong> — Aprovarei o pull request quando soubermos
+o que estamos afirmando, quais são as hipóteses e o que constituiria um
+contraexemplo.</p>
+<p><strong>Diógenes</strong> — Já fiz o merge na <code>main</code>.</p>
+<p><em>Sócrates solicitou uma revisão. Parmênides contestou a existência
+do merge. Heráclito informou que o repositório já era outro. O PDF
+continuou com um warning.</em></p>
+<hr />
+<h2 id="canto-viii--ata-da-reunião-extraordinária">Canto VIII — Ata da
+reunião extraordinária</h2>
+<p><em>Registro lavrado por Aristóteles, com objeções de todos os
+presentes. As decisões abaixo foram aprovadas por maioria, exceto a
+existência da maioria, contestada por Sócrates.</em></p>
+<p><strong>Deliberação I</strong> — Um teste aprovado não demonstra mais
+do que aquilo que seu contrato permite concluir.</p>
+<p><strong>Deliberação II</strong> — Uma aproximação excelente não deve
+ser promovida a igualdade exata por aclamação popular.</p>
+<p><strong>Deliberação III</strong> — A ausência de diferenças
+observadas não prova a ausência de diferenças no sistema.</p>
+<p><strong>Deliberação IV</strong> — A formulação de uma pergunta não
+obriga a natureza a fornecer uma resposta do tipo exigido.</p>
+<p><strong>Deliberação V</strong> — Uma teoria pode deixar perguntas
+abertas. Não pode apagar seus contraexemplos para fechar o
+manuscrito.</p>
+<p><strong>Deliberação VI</strong> — É vedado transformar uma descoberta
+lateral em objetivo central sem registro em ata.</p>
+<p><strong>Epicuro</strong> — Proponho ainda que nenhuma reunião
+científica ultrapasse o horário de jantar.</p>
+<p><strong>Zenão</strong> — Aprovado, desde que possamos chegar a esse
+horário.</p>
+<p><strong>Parmênides</strong> — Oponho-me à atualização da ata.</p>
+<p><strong>Heráclito</strong> — Já está desatualizada.</p>
+<p><strong>Protágoras</strong> — Depende da versão.</p>
+<p><strong>Demócrito</strong> — Depende dos bits.</p>
+<p><strong>Pitágoras</strong> — Depende da aritmética.</p>
+<p><strong>Platão</strong> — Depende da forma ideal da ata.</p>
+<p><strong>Diógenes</strong> — Salvei em texto puro. Boa noite.</p>
+<p><em>Na manhã seguinte, os filósofos encontraram uma inscrição nova à
+entrada da Academia. Não estava assinada; como de costume, foi atribuída
+a Sócrates, que nunca escreveu uma linha.</em></p>
+<blockquote>
+<p><strong>Não entre aqui quem não estiver disposto a descobrir que
+estava errado.</strong></p>
+</blockquote>
+<p><em>Abaixo, a carvão, em outra letra: “E tragam o próprio
+carregador.”</em></p>
+<hr />
+<h2 id="nota-de-encerramento">Nota de encerramento</h2>
+<p>Este diálogo é apócrifo no sentido mais honesto do termo: nenhum dos
+filósofos aqui reunidos disse o que se lhe atribui, e vários deles
+sequer poderiam ter comparecido à mesma reunião. O calendário, como se
+viu, não foi consultado.</p>
+<p>A tradição emprestou os adereços: a inscrição à porta da Academia,
+que barrava quem não soubesse geometria; o barril de Diógenes e o que
+ele pediu a Alexandre; o frango depenado; o naufrágio de Hipaso; o nó de
+Górdio; o rio de Heráclito; a corrida que Zenão não deixa terminar. Boa
+parte dessa tradição também é apócrifa — o que só recomenda o
+método.</p>
+<p>As dificuldades, essas, não são anedota. Um teste aprovado só garante
+o que o seu contrato permite concluir. A raiz de dois não cabe em fração
+alguma, por maior que seja o denominador. Convergir não é terminar.
+Sombras iguais não garantem objetos iguais. E existir, representar,
+identificar e encontrar continuam sendo verbos diferentes.</p>
+<p>Contraexemplos são bem-vindos: abra uma issue. Sócrates solicitará
+mais informações.</p>
+<hr />
+<p><em>Edição em Markdown: a aparência depende de onde for publicada.
+Protágoras considera isso uma funcionalidade.</em></p>
+</body>
+</html>
